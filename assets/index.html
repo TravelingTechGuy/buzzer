@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div>Insert your tune as comma-separated notes.</div>
+  <div>Use 'r' as the rest note</div>
+  <div>E.g. this is the begining of "Happy Birthday": C4, G3, G3, A3, G3, r, B3, C4</div>
+  <div>
+    <textarea id="notes" rows="5" cols="80">C4, G3, G3, A3, G3, r, B3, C4</textarea>
+    <br/>
+    <button id="playBtn" type="button">Play</button>
+  </div>
+  
+  <script>
+    const sendInputOnClick = () => {
+      const button = document.getElementById('playBtn');
+      const notes = document.getElementById('notes');
+
+      button.addEventListener('click', async () => {
+        const url = `/play?notes=${encodeURIComponent(notes.value)}`;
+  
+        try {
+          const response = await fetch(url, { method: 'GET' });
+          const data = await response.json();
+          console.log(data);
+        } catch (error) {
+          console.error('Request failed:', error);
+        }
+      });
+    }
+
+    sendInputOnClick();
+  </script>
+</body>
+</html>
