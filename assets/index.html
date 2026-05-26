@@ -3,36 +3,37 @@
   <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buzzer Controller</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div>Insert your tune as comma-separated notes.</div>
-  <div>Use 'r' as the rest note</div>
-  <div>E.g. this is the begining of "Happy Birthday": C4, G3, G3, A3, G3, r, B3, C4</div>
-  <div>
-    <textarea id="notes" rows="5" cols="80">C4, G3, G3, A3, G3, r, B3, C4</textarea>
-    <br/>
-    <button id="playBtn" type="button">Play</button>
-  </div>
-  
-  <script>
-    const sendInputOnClick = () => {
-      const button = document.getElementById('playBtn');
-      const notes = document.getElementById('notes');
+  <main class="container">
+    <h1>Buzzer Composer</h1>
+    <p class="instruction">Insert your tune as comma-separated notes. Use '<strong>r</strong>' for a rest.</p>
+    <p class="example">Example (Happy Birthday): <code>C4, G3, G3, A3, G3, r, B3, C4</code></p>
 
-      button.addEventListener('click', async () => {
-        const url = `/play?notes=${encodeURIComponent(notes.value)}`;
-  
-        try {
-          const response = await fetch(url, { method: 'GET' });
-          const data = await response.json();
-          console.log(data);
-        } catch (error) {
-          console.error('Request failed:', error);
-        }
-      });
-    }
+    <div class="input-group">
+      <div class="field">
+        <label for="duration">Note Duration (ms):</label>
+        <input type="number" id="duration" value="250" min="100" max="2000">
+      </div>
+      <textarea id="notes" placeholder="Enter notes here...">C4, G3, G3, A3, G3, r, B3, C4</textarea>
+      <button id="playBtn" type="button">Play Tune</button>
+    </div>
 
-    sendInputOnClick();
-  </script>
+    <div class="notes-info">
+      <span class="info-trigger">Show available notes</span>
+      <div class="popup">
+        <table>
+          <thead>
+            <tr><th>Note</th><th>Freq</th></tr>
+          </thead>
+          <tbody id="notesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
