@@ -27,12 +27,12 @@ frequency = {
     "B5": 988
 }
 
-def playNotes(notes):
+def playNotes(notes, duration=250):
     notes = list(map(lambda x: x.strip(), notes.split(",")))
-    frequencies = list(map(lambda x: frequency[x], notes))
-    print(f"received: {notes} - {frequencies}")
+    frequencies = list(map(lambda x: frequency.get(x, 0), notes))
+    print(f"received: {notes} - {frequencies} (duration: {duration}ms)")
     try:
-        Bridge.call("playNotes", frequencies)
+        Bridge.call("playNotes", frequencies, int(duration))
         return {"ok": True, "result": "success"}
     except Exception as e:
         import traceback
@@ -40,8 +40,12 @@ def playNotes(notes):
         traceback.print_exc()
         return {"ok": False, "error": repr(e)}
 
+def getNotes():
+    return frequency
+
 ui = WebUI()
 ui.expose_api("GET", "/play", playNotes)
+ui.expose_api("GET", "/notes", getNotes)
 
 def loop():
     time.sleep(10)
