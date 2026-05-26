@@ -13,8 +13,8 @@ void playNotes(const std::vector<int> notes, int duration) {
   for (int note: notes) {
     buzzer.tone(note, duration);
     delay(duration);
-    // buzzer.tone(0, duration);
-    // delay(duration);
+    buzzer.tone(0, duration);
+    delay(duration);
   }
 }
 
